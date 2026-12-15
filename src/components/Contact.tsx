@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { useForm } from '@formspree/react'
 import { profile } from '../data/content'
 import { CheckIcon, CopyIcon, FileIcon, GitHubIcon, LinkedInIcon, MailIcon, SendIcon } from './Icons'
@@ -8,6 +9,16 @@ import { SectionHeader } from './SectionHeader'
 export function Contact() {
   const [copied, setCopied] = useState(false)
   const [state, handleSubmit] = useForm('maenapaj')
+
+  const submitForm = async (event: FormEvent<HTMLFormElement>) => {
+    const form = event.currentTarget
+
+    try {
+      await handleSubmit(event)
+    } finally {
+      form.reset()
+    }
+  }
 
   const copyEmail = async () => {
     try {
@@ -70,7 +81,7 @@ export function Contact() {
           </Reveal>
 
           <Reveal className="contact-form glass" delay={0.08}>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={submitForm}>
               <p className="card-kicker mono">Send a message</p>
               <div className="field-row">
                 <label className="field">
