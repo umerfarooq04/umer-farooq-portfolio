@@ -34,11 +34,7 @@ export function Nav({ theme, onToggleTheme }: Props) {
     <header className="nav-wrap" data-scrolled={scrolled || open}>
       <div className="nav glass">
         <a href="#home" className="brand" aria-label={`${profile.name} — home`}>
-          <span className="brand-mark" aria-hidden>
-            <span />
-            <span />
-            <span />
-          </span>
+          <span className="brand-mark" aria-hidden="true">UF</span>
           <span className="brand-name">
             Umer<span className="brand-muted"> Farooq</span>
           </span>

@@ -52,24 +52,19 @@
 }
 
 .brand-mark {
-  position: relative;
-  width: 26px;
-  height: 26px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
   border-radius: 8px;
-  background: var(--text);
+  background: linear-gradient(135deg, var(--dim-0), var(--dim-1));
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   flex: none;
 }
-
-.brand-mark span {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-}
-
-.brand-mark span:nth-child(1) { top: 6px; left: 10.5px; background: var(--dim-0); }
-.brand-mark span:nth-child(2) { bottom: 6px; left: 5px; background: var(--dim-2); }
-.brand-mark span:nth-child(3) { bottom: 6px; right: 5px; background: var(--dim-1); }
 
 .brand-muted {
   color: var(--text-3);
